@@ -578,6 +578,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .league-tools .search{flex:1 1 260px;margin:0}
 .league-tools .btn{padding:12px 20px;font-size:.95rem}
 .league-note{color:var(--muted);font-size:.92rem;margin:0 0 20px}
+.class-group{margin-top:42px}
+.class-group:first-child{margin-top:4px}
+.class-group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line2);padding-bottom:12px;margin-bottom:18px}
+.class-group-head h4{font-family:Cinzel,Georgia,serif;font-size:clamp(1.45rem,2.8vw,2rem);line-height:1.1;margin:0;color:#fff3dd}
+.class-group-tag{color:var(--ember2);font-weight:700;font-size:.92rem;margin:4px 0 0}
+.class-group-meta{color:var(--muted);font-weight:700;font-size:.92rem;margin:0;white-space:nowrap}
 .asc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px}
 .asc-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
 .asc-card:hover{border-color:var(--ember-dim);transform:translateY(-2px)}
@@ -676,8 +682,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 
 <div class="league" id="builds-liga">
 <div class="section-label">BUILDS DE ESTA LIGA</div>
-<h3 class="league-title">Cómo crear tu personaje: las 38 builds del Excel</h3>
-<p class="league-intro">Esto sale del Excel de ascendencias y builds de Path of Exile 2 (1.0) que circula esta liga, ordenado por clase y ascendencia. Elige un estilo arriba —arquero, druida, lo que sea— y aquí abajo aparecen sus builds con enlace directo a la guía de cada autor. ¿Buscas algo concreto, «hielo», «veneno», «oso»? Búscalo y salta directo.</p>
+<h3 class="league-title">Cómo crear tu personaje: todas las clases del Excel</h3>
+<p class="league-intro">Esto sale del Excel de ascendencias y builds de Path of Exile 2 (1.0) que circula esta liga. Aquí están <strong>todas las clases</strong>, agrupadas con sus ascendencias y sus builds, cada una con enlace directo a la guía de su autor. Si quieres acotar, elige un estilo arriba —arquero, druida, lo que sea— o busca algo concreto: «hielo», «veneno», «oso».</p>
 <div class="league-stats" aria-label="Resumen del Excel">
 <span><b>38</b>builds con guía</span>
 <span><b>26</b>ascendencias</span>
@@ -686,10 +692,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 </div>
 <div class="league-tools">
 <input class="search" id="buildSearch" type="search" placeholder="Buscar build, ascendencia o autor… (ej.: hielo, Fubgun, oso)" aria-label="Buscar entre las builds de la liga">
-<button class="btn btn-ghost" id="buildAll" type="button" aria-pressed="false">Ver las 38 builds</button>
+<button class="btn btn-ghost" id="buildAll" type="button" aria-pressed="true">Ver solo Guerrero</button>
 </div>
 <p class="league-note" id="buildNote" aria-live="polite"></p>
-<div class="asc-grid" id="buildGrid"></div>
+<div id="buildGrid"></div>
 </div>
 </div></div></section>
 
@@ -1081,7 +1087,7 @@ var league={
 {t:"Trampas simples",by:"Allie",d:"Guía de trampas con todo lujo de detalles, actualizada al momento.",u:"https://mobalytics.gg/poe-2/profile/allie/builds/allie-s-1-0-trapper-starting-guide",s:"Mobalytics"}]}]
 };
 var buildGrid=document.getElementById("buildGrid"),buildNote=document.getElementById("buildNote"),buildSearch=document.getElementById("buildSearch"),buildAll=document.getElementById("buildAll");
-var leagueClass=classes[0],leagueShowAll=false;
+var leagueClass=classes[0],leagueShowAll=true;
 function normTxt(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 /* Retratos de ascendencia incrustados (data URI) para que la página exportada a un único index.html se vea completa fuera de Muse */
 var portraits={
@@ -1123,22 +1129,27 @@ var q=normTxt(buildSearch.value.trim());
 var html="",count=0;
 classes.forEach(function(cl){
 if(!leagueShowAll&&!q&&cl.clase!==leagueClass.clase)return;
+var cards="",classBuilds=0,classAsc=0;
 (league[cl.clase]||[]).forEach(function(a){
 var builds=a.builds.filter(function(b){return !q||normTxt(cl.clase+" "+a.asc+" "+b.t+" "+b.by+" "+b.d).indexOf(q)>-1;});
 if(q&&!builds.length)return;
-count+=builds.length;
-html+=ascCard(cl.clase,a,builds);
+count+=builds.length;classBuilds+=builds.length;classAsc++;
+cards+=ascCard(cl.clase,a,builds);
 });
+if(!cards)return;
+html+="<div class='class-group'><div class='class-group-head'><div><h4>"+cl.clase+"</h4><p class='class-group-tag'>"+cl.tag+"</p></div><p class='class-group-meta'>"+classAsc+(classAsc===1?" ascendencia":" ascendencias")+" · "+classBuilds+(classBuilds===1?" build":" builds")+"</p></div><div class='asc-grid'>"+cards+"</div></div>";
 });
 buildGrid.innerHTML=html||"<p class='asc-empty'>Ninguna build del Excel coincide con esa búsqueda. Prueba con «hielo», «veneno» u «oso».</p>";
-buildNote.textContent=q?count+(count===1?" build coincide":" builds coinciden")+" con tu búsqueda en todo el Excel.":leagueShowAll?"Las 38 builds del Excel, clase a clase. Toca un estilo arriba para volver a una sola clase.":"Builds de "+leagueClass.clase+" en el Excel ("+count+"). Cambia de estilo arriba o busca en las 38.";
+buildAll.setAttribute("aria-pressed",leagueShowAll?"true":"false");
+buildAll.textContent=leagueShowAll?"Ver solo "+leagueClass.clase:"Ver todas las clases";
+buildNote.textContent=q?count+(count===1?" build coincide":" builds coinciden")+" con tu búsqueda en todo el Excel.":leagueShowAll?"Las 10 clases del Excel, con sus 26 ascendencias y 38 builds. Toca un estilo arriba o busca para acotar.":"Solo "+leagueClass.clase+": "+count+(count===1?" build":" builds")+" en el Excel. Pulsa «Ver todas las clases» para volver a verlas todas.";
 }
 buildSearch.addEventListener("input",function(){renderLeague();});
-buildAll.addEventListener("click",function(){leagueShowAll=!leagueShowAll;buildAll.setAttribute("aria-pressed",leagueShowAll?"true":"false");buildAll.textContent=leagueShowAll?"Ver solo mi clase":"Ver las 38 builds";renderLeague();});
+buildAll.addEventListener("click",function(){leagueShowAll=!leagueShowAll;renderLeague();});
 
 var picker=document.getElementById("stylePicker"),result=document.getElementById("styleResult");
 function renderClass(c){result.innerHTML="<div><h3>"+c.clase+"</h3><p class='tag'>"+c.tag+"</p><p>"+c.desc+"</p></div><dl><div><dt>Para empezar</dt><dd>"+c.dif+"</dd></div><div><dt>Qué buscar en el equipo</dt><dd>"+c.equipo+"</dd></div><div><dt>Ascendencias</dt><dd>"+c.asc+"</dd></div></dl>";renderLeague(c);}
-classes.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.textContent=c.label;b.setAttribute("aria-pressed",i===0?"true":"false");b.addEventListener("click",function(){picker.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false");});b.setAttribute("aria-pressed","true");renderClass(c);});picker.appendChild(b);});
+classes.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.textContent=c.label;b.setAttribute("aria-pressed",i===0?"true":"false");b.addEventListener("click",function(){picker.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false");});b.setAttribute("aria-pressed","true");leagueShowAll=false;renderClass(c);});picker.appendChild(b);});
 renderClass(classes[0]);
 
 var acts=[
