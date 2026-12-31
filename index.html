@@ -18,10 +18,10 @@
   --panel: #14110e;
   --panel2: #1a1612;
   --ink: #f5efe3;
-  --ink2: #e4d8c4;
-  --muted: #b5a68c;
-  --line: #2c241c;
-  --line2: #3d3226;
+  --ink2: #eee3cd;
+  --muted: #cbbc9e;
+  --line: #38301f;
+  --line2: #57482f;
   --ember: #f08a2e;
   --ember2: #ffb25e;
   --ember-dim: #c46a22;
@@ -113,7 +113,7 @@ strong { color: #fff8ea; font-weight: 700; }
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: min(88vh, 860px);
+  min-height: min(80vh, 780px);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -243,7 +243,7 @@ strong { color: #fff8ea; font-weight: 700; }
 
 /* ========== SECTIONS ========== */
 section {
-  padding: 72px 0 64px;
+  padding: 56px 0 52px;
   border-top: 1px solid var(--line);
 }
 
@@ -604,13 +604,62 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .guide-link:hover{color:#1a1008;background:linear-gradient(180deg,#ffb25e,#f08a2e)}
 .asc-empty{color:var(--muted);font-style:italic;padding:16px 20px 20px;margin:0}
 @media(max-width:560px){.asc-head img{width:68px;height:68px}.asc-head h4{font-size:1.12rem}}
+/* Árbol pasivo jugable */
+.tree-lab{border:1px solid var(--line2);border-radius:12px;background:radial-gradient(ellipse at 50% 42%,#1d1710 0,#100d0a 55%,#0a0806 100%);padding:clamp(18px,3.5vw,32px);margin:36px 0}
+.tree-lab h3{font-size:clamp(1.35rem,2.6vw,1.8rem);margin:0 0 6px}
+.tree-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:20px 0 6px}
+.tree-controls label{font-weight:800;font-size:.92rem;display:block;margin-bottom:7px;color:#fff3dd}
+.tree-controls select{width:100%;font:inherit;font-weight:700;color:var(--ink);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:11px 13px}
+.tree-controls input[type=range]{width:100%;accent-color:var(--ember);height:34px}
+.tendency-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tendency-row button{font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;color:var(--ink2);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:8px 15px}
+.tendency-row button:hover{border-color:var(--ember);color:var(--ink)}
+.tendency-row button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#1a1008}
+.tree-wrap{display:grid;grid-template-columns:1.65fr .85fr;gap:22px;align-items:start;margin-top:18px}
+.tree-canvas{position:relative;aspect-ratio:100/64;border:1px solid var(--line);border-radius:10px;background:radial-gradient(circle at 50% 50%,rgba(240,138,46,.09),transparent 42%),#0b0907;overflow:hidden}
+.tree-canvas svg{position:absolute;inset:0;width:100%;height:100%}
+.tree-canvas line{stroke:#4a3b26;stroke-width:.55}
+.tree-canvas line.on{stroke:var(--ember);stroke-width:.95}
+.tree-canvas line.guide{stroke:rgba(255,178,94,.55);stroke-dasharray:1.6 1.4}
+.tnode{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #6b5836;background:#241c12;color:transparent;cursor:pointer;padding:0;z-index:2;transition:background .15s,border-color .15s,box-shadow .15s}
+.tnode.small{width:17px;height:17px}
+.tnode.notable{width:27px;height:27px;border-color:#a8843f;background:#33250f}
+.tnode.keystone{width:36px;height:36px;border-color:var(--ember-dim);background:#3d2410;border-radius:9px;transform:translate(-50%,-50%) rotate(45deg)}
+.tnode.start{width:34px;height:34px;border-color:var(--ember2);background:radial-gradient(circle,#ffb25e,#c46a22);cursor:default;box-shadow:0 0 18px rgba(240,138,46,.65)}
+.tnode.avail{border-color:#d9c08a}
+.tnode.guide{box-shadow:0 0 0 4px rgba(255,178,94,.22),0 0 14px rgba(240,138,46,.55)}
+.tnode.next{animation:tpulse 1.5s ease-in-out infinite}
+.tnode.taken{background:radial-gradient(circle at 38% 35%,#ffd9a0,#f08a2e 62%,#b35d16);border-color:#ffcf96;box-shadow:0 0 12px rgba(240,138,46,.7)}
+.tnode.locked{opacity:.42;cursor:not-allowed}
+@keyframes tpulse{0%,100%{box-shadow:0 0 0 3px rgba(255,178,94,.18)}50%{box-shadow:0 0 0 8px rgba(255,178,94,.34)}}
+@media(prefers-reduced-motion:reduce){.tnode.next{animation:none}}
+.tree-legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.86rem;margin-top:10px}
+.tree-side{display:grid;gap:14px}
+.tree-points{display:flex;align-items:baseline;gap:10px;border:1px solid var(--line2);border-radius:10px;padding:14px 18px;background:var(--panel)}
+.tree-points b{font-family:Cinzel,Georgia,serif;font-size:2rem;color:var(--ember2);line-height:1}
+.tree-points span{color:var(--muted);font-size:.92rem}
+.tree-detail{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel);min-height:118px}
+.tree-detail .kind{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ember)}
+.tree-detail h4{font-family:Cinzel,Georgia,serif;margin:4px 0 6px;font-size:1.15rem;color:#fff3dd}
+.tree-detail p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.55}
+.tree-stats{display:grid;gap:9px;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}
+.tstat{display:grid;grid-template-columns:96px 1fr 52px;gap:10px;align-items:center;font-size:.9rem;color:var(--ink2)}
+.tstat .bar{height:9px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.tstat .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ember-dim),var(--ember2));transition:width .25s}
+.tstat b{text-align:right;color:#fff3dd}
+.tree-actions{display:flex;flex-wrap:wrap;gap:9px}
+.tree-actions .btn{padding:10px 17px;font-size:.93rem}
+.tree-verdict{margin:0;padding:15px 18px;border:1px solid rgba(240,138,46,.45);border-radius:10px;background:rgba(240,138,46,.09);color:var(--ink2);font-size:.97rem;line-height:1.6}
+.tree-verdict b{color:var(--ember2)}
+@media(max-width:900px){.tree-wrap{grid-template-columns:1fr}.tree-controls{grid-template-columns:1fr}}
+@media(max-width:560px){.tnode.small{width:14px;height:14px}.tnode.notable{width:22px;height:22px}.tnode.keystone{width:29px;height:29px}.tnode.start{width:28px;height:28px}.tstat{grid-template-columns:82px 1fr 48px}}
 </style>
 </head>
 <body>
 <header class="topnav"><div class="wrap">
 <a class="brand" href="#inicio">PATH OF <span>EXILE 2</span></a>
 <nav aria-label="Secciones">
-<a href="#antes">Antes</a><a href="#clase">Clase</a><a href="#builds-liga">Builds</a><a href="#campana">Campaña</a><a href="#gemas">Gemas</a><a href="#equipo">Equipo</a><a href="#currency">Currency</a><a href="#endgame">Atlas</a><a href="#errores">Errores</a><a href="#faq">Dudas</a>
+<a href="#antes">Antes</a><a href="#clase">Clase</a><a href="#builds-liga">Builds</a><a href="#campana">Campaña</a><a href="#gemas">Gemas</a><a href="#arbol">Árbol</a><a href="#equipo">Equipo</a><a href="#currency">Currency</a><a href="#endgame">Atlas</a><a href="#errores">Errores</a><a href="#faq">Dudas</a>
 </nav></div></header>
 
 <div class="hero" id="inicio">
@@ -622,6 +671,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="hero-ctas">
   <a href="#antes" class="btn btn-primary">Empezar por el principio</a>
   <a href="#clase" class="btn btn-ghost">Elegir mi clase</a>
+  <a href="#arbol" class="btn btn-ghost">Probar el árbol pasivo</a>
 </div>
 <div class="hero-stats" aria-label="Datos esenciales">
 <div class="stat"><div class="stat-num">10</div><div class="stat-label">clases jugables</div></div>
@@ -711,7 +761,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 
 <div class="two-col">
 <div><h3 class="sub">Ascendencia: tu especialización</h3>
-<p style="color:var(--ink2)">En el Acto 2 se abre la <strong>Prueba de las Sekhemas</strong> y en el Acto 3 la <strong>Prueba del Caos</strong>. Superarlas da puntos de ascendencia —hasta 8— para un mini-árbol propio de tu clase: ahí una Bruja se vuelve Maga de Sangre o un Duelista, Maestro de Armas. Es el mayor salto de poder e identidad del personaje. Si una prueba te supera, sube unos niveles, mejora equipo y vuelve; no bloquea la historia.</p></div>
+<p style="color:var(--ink2)">En el Acto 2 se abre la <strong>Prueba de las Sekhemas</strong> y en el Acto 3 la <strong>Prueba del Caos</strong>. Superarlas da puntos de ascendencia —2 por prueba, hasta 8— para un mini-árbol propio de tu clase: ahí una Bruja se vuelve Maga de Sangre o un Duelista, Maestro de Armas. Es el mayor salto de poder e identidad del personaje. Si una prueba te supera, sube unos niveles, mejora equipo y vuelve; no bloquea la historia.</p>
+<ul class="tight">
+<li><strong>Sekhemas:</strong> tu segunda barra es el <strong>honor</strong>: cada golpe lo reduce y las pociones no lo curan. Elige salas seguras, gasta el agua sagrada en ventajas y lleva reliquias que den honor y resistencias a aflicciones.</li>
+<li><strong>Caos:</strong> rondas cortas eligiendo un modificador de tres cada vez. Elige el que menos te duela —casi nunca «monstruos raros letales» si vas justo— y cobra los cofres: lo recogido no se pierde aunque caigas después.</li>
+<li>Los últimos puntos piden llaves de nivel alto y jefes finales de cada prueba. No hay prisa: 4 puntos bien elegidos ya transforman al personaje.</li>
+</ul></div>
 <div><h3 class="sub">Morir también enseña</h3>
 <p style="color:var(--ink2)">En campaña reapareces en el último checkpoint y los enemigos de la zona vuelven. Lee el <strong>resumen de muerte</strong>: te dice qué daño te mató y cuánto mitigaron tus defensas. Casi siempre el diagnóstico es el mismo: resistencia baja, arma vieja o quedarte quieto en el ataque que brillaba en rojo.</p></div>
 </div>
@@ -756,13 +811,43 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <section class="block" id="arbol"><div class="wrap">
 <div class="section-label">05 · ÁRBOL</div>
 <div><h2 class="section-title">El árbol pasivo, sin miedo</h2>
-<p class="section-intro">Unas dos mil casillas compartidas por todas las clases. Ganas puntos al subir de nivel y con misiones; cada punto desbloquea un nodo conectado a los que ya tienes. No necesitas memorizarlo: necesitas una dirección.</p></div>
+<p class="section-intro">Miles de nodos compartidos por todas las clases —en la 1.0 hay 38 keystones y alrededor de mil notables—. Ganas <strong>99 puntos subiendo al nivel 100 y 24 más en la campaña</strong>: 123 en total. Cada punto desbloquea un nodo conectado a los que ya tienes. No necesitas memorizarlo: necesitas una dirección. Y puedes practicarla aquí mismo.</p></div>
 <div class="body">
+
+<div class="tree-lab" id="treeLab">
+<h3>Juega con el árbol: construye tu PJ</h3>
+<p class="lab-sub">Modelo guiado y simplificado del árbol real de la 1.0, con sus zonas —fuerza, destreza e inteligencia—, sus notables y keystones de verdad. Elige clase y tendencia: la ruta recomendada se ilumina en punteado y el siguiente nodo sugerido late. Toca nodos conectados para gastar puntos, toca uno tuyo para devolverlo, y mira cómo quedaría tu personaje terminado. En el juego el árbol es mucho mayor, pero la lógica es exactamente esta.</p>
+<div class="tree-controls">
+<div><label for="treeClass">Tu clase (punto de partida)</label><select id="treeClass"></select></div>
+<div><label for="treeLevel">Presupuesto de puntos: <span id="treeLevelLabel"></span></label><input type="range" id="treeLevel" min="0" max="4" step="1" value="2"><div class="res-scale"><span>Acto 2</span><span>Fin de campaña</span><span>Nivel 100</span></div></div>
+</div>
+<p style="margin:12px 0 0;font-weight:800;color:#fff3dd;font-size:.92rem">Tu tendencia</p>
+<div class="tendency-row" id="tendencyRow" role="group" aria-label="Elige tu tendencia en el árbol"></div>
+<div class="tree-wrap">
+<div>
+<div class="tree-canvas" id="treeCanvas" aria-label="Árbol pasivo interactivo simplificado"></div>
+<div class="tree-legend"><span>● nodo pequeño</span><span>⬤ notable</span><span>◆ keystone</span><span style="color:var(--ember2)">- - ruta guiada</span><span>Inteligencia arriba · Fuerza abajo a la izquierda · Destreza abajo a la derecha</span></div>
+</div>
+<div class="tree-side">
+<div class="tree-points"><b id="treeUsed">0</b><span id="treeBudget"></span></div>
+<div class="tree-detail" id="treeDetail" aria-live="polite"></div>
+<div class="tree-stats" id="treeStats" aria-label="Resumen de tu personaje"></div>
+<div class="tree-actions">
+<button class="btn btn-primary" id="treeAuto" type="button">Aplicar ruta guiada</button>
+<button class="btn btn-ghost" id="treeUndo" type="button">Deshacer</button>
+<button class="btn btn-ghost" id="treeReset" type="button">Reiniciar</button>
+</div>
+<p class="tree-verdict" id="treeVerdict" aria-live="polite"></p>
+</div>
+</div>
+</div>
+
 <div class="rows">
-<div class="row"><b>Nodos pequeños</b><p>El camino: daño, vida, atributos. Se toman porque llevan a algo mejor, no por sí solos.</p></div>
-<div class="row"><b>Notables</b><p>Los nodos grandes al final de cada grupo. Son el destino de tus rutas: elige los que potencian tu habilidad y tu defensa.</p></div>
-<div class="row"><b>Keystones</b><p>Cambian una regla del personaje —a veces con ventaja y coste—. Solo se toman si tu build está pensada para ello.</p></div>
-<div class="row"><b>Joyas</b><p>Huecos especiales donde encajar joyas con modificadores propios. Al principio, ignóralos; en el endgame son oro.</p></div>
+<div class="row"><b>Nodos pequeños</b><p>El camino: daño, vida, atributos. Se toman porque llevan a algo mejor, no por sí solos. Los nodos de atributo de las «autopistas» dan +5 a fuerza, destreza o inteligencia, a tu elección al tomarlos.</p></div>
+<div class="row"><b>Notables</b><p>Los nodos grandes al final de cada grupo. Son el destino de tus rutas: elige los que potencian tu habilidad y tu defensa. Alrededor de mil en la 1.0; nadie los usa todos.</p></div>
+<div class="row"><b>Keystones</b><p>38 en la 1.0. Cambian una regla del personaje, con ventaja y coste: Avatar del Fuego convierte casi todo tu daño a fuego; Sangre del Gigante deja empuñar armas de dos manos a una mano; Vínculo Ancestral dobla tus tótems. Solo se toman si tu build está pensada para ello.</p></div>
+<div class="row"><b>Puntos de conjunto de armas</b><p>Los 24 de campaña tienen truco: puedes asignarlos <strong>distinto para cada conjunto de armas</strong>, de modo que tu arco lleve nodos de proyectil y tu segundo conjunto, nodos de jefe. Keystones y huecos de joya siempre gastan puntos normales.</p></div>
+<div class="row"><b>Joyas</b><p>Huecos especiales —tras notables en la 1.0— donde encajar joyas con modificadores propios. Al principio, ignóralos; en el endgame son oro.</p></div>
 <div class="row"><b>Rehacer puntos</b><p>Se paga con oro en la ciudad y cada punto cuesta más que el anterior. Equivocarse al principio no arruina nada; rehacer medio árbol cada día, sí sale caro.</p></div>
 </div>
 <p class="big-rule">Ruta corta hacia daño de tu tipo + vida. <em>Si un punto no sirve a tu habilidad ni te mantiene vivo, sobra.</em></p>
@@ -834,6 +919,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <li>Revisa los vendedores al subir de nivel: renuevan mercancía y a veces venden tu próxima mejora por calderilla.</li>
 <li>Desencanta raros inútiles y desguaza piezas con calidad o huecos: se convierten en fragmentos de orbes.</li>
 </ul></div>
+</div>
+
+<h3 class="sub" style="margin-top:38px">Lo que casi nadie te explica</h3>
+<div class="mech">
+<div><h3>Runas y núcleos de alma</h3><p>Se encajan en los huecos de aumento de armas y armadura: daño en el arma, resistencias en la armadura. Puedes sobrescribir una runa con otra mejor —la vieja se destruye—, así que no esperes a la perfecta para usarlas: son tu parche rápido de resistencias.</p></div>
+<div><h3>Calidad hasta el 20%</h3><p>Piedras de afilar, retales y demás suben la calidad de una pieza. En un arma marcial, 20% de calidad es daño físico multiplicado: de las mejoras baratas más rentables del juego.</p></div>
+<div><h3>Amuletos que te salvan solos</h3><p>Junto a las pociones llevas amuletos que se disparan al congelarte, aturdirte o sangrar. Desde el Acto 1, uno contra congelación y otro contra aturdimiento valen más que muchos modificadores de daño.</p></div>
+<div><h3>Ungir el amuleto</h3><p>Con aceites de Delirio puedes «ungir» tu amuleto y darle un notable del árbol sin gastar puntos de ruta. En mapas es poder casi gratis; en campaña, ignóralo.</p></div>
+<div><h3>Presagios</h3><p>Objetos del Ritual que se activan solos al craftear o al morir y cambian el resultado: protegen una pieza, duplican un orbe… Guárdalos hasta entender qué hace cada uno; algunos valen una fortuna.</p></div>
+<div><h3>Reliquias y facciones</h3><p>Las reliquias solo sirven dentro de las Sekhemas. Y la liga Conquerors of Wraeclast añade facciones y asedios sobre el Atlas: elige bando cuando el juego te lo pida y aprende su mecánica poco a poco.</p></div>
 </div>
 </div></div></section>
 
@@ -982,7 +1077,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 
 <footer class="footer"><div class="wrap">
 <p class="display">Buena caza, exiliado.</p>
-<p>Guía no oficial para empezar en Path of Exile 2, revisada el 30 de diciembre de 2026 para la versión 1.0.1 y la liga Conquerors of Wraeclast. El juego recibe parches a menudo: algún dato puede cambiar entre ligas.</p>
+<p>Guía no oficial para empezar en Path of Exile 2, revisada el 31 de diciembre de 2026 para la versión 1.0.1 y la liga Conquerors of Wraeclast. El juego recibe parches a menudo: algún dato puede cambiar entre ligas.</p>
 <p>Fuentes consultadas:</p>
 <ul>
 <li><a href="https://docs.google.com/spreadsheets/d/1ENwLdoW_TBIBb3ayKmO9nHxmvpQacv45FpMySZdSjvM/edit?gid=770540440#gid=770540440">Excel de ascendencias y builds de Path of Exile 2 (1.0): las 38 builds de la sección de clases</a></li>
@@ -991,6 +1086,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <li><a href="https://happygamer.com/path-of-exile-2-beginner-guide-202133/">Path of Exile 2 Beginner Guide: Start, Classes and Tips</a></li>
 <li><a href="https://arpgdb.com/path-of-exile-2/guides/currency-guide/">Path of Exile 2 Currency Guide: Every Orb and What It Does</a></li>
 <li><a href="https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html">PoE 2 Endgame Guide — Atlas &amp; Storylines (Patch 1.0)</a></li>
+<li><a href="https://onlyfarms.gg/guides/path-of-exile-2-passive-tree-guide/">Path of Exile 2 Passive Tree Guide: 1.0 Map and Points (123 puntos, 38 keystones)</a></li>
+<li><a href="https://maxdps.com/poe2/glossary">Path of Exile 2 Mechanics &amp; Crafting Glossary (1.0.1): runas, calidad, amuletos y presagios</a></li>
 </ul>
 </div></footer>
 
@@ -1207,6 +1304,139 @@ var list=document.getElementById("currencyList"),empty=document.getElementById("
 function normalize(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 function renderCurrency(q){var query=normalize(q||""),shown=0;list.innerHTML="";currency.forEach(function(c){if(query&&normalize(c.name+" "+c.what).indexOf(query)===-1)return;shown++;var li=document.createElement("li");li.innerHTML="<span class='name'>"+c.name+"</span><span class='what'>"+c.what+"</span><span class='verdict "+c.cls+"'>"+c.verdict+"</span>";list.appendChild(li);});empty.style.display=shown===0?"block":"none";}
 search.addEventListener("input",function(){renderCurrency(search.value);});renderCurrency("");
+
+/* ===== Árbol pasivo jugable (modelo guiado del árbol 1.0) ===== */
+var TNODES=[
+{id:"S",x:50,y:50,k:"start",tag:"inicio",n:"Tu clase",d:"Aquí empieza tu personaje. Cada clase parte de una zona distinta del mismo árbol: por eso un Guerrero llega antes a vida y armadura, y una Hechicera a hechizos y escudo.",s:{}},
+{id:"f1",x:43,y:55,k:"small",tag:"fuerza",n:"+10 de fuerza",d:"Fuerza: vida y golpes pesados. El camino natural del Guerrero, el Duelista y el Druida oso.",s:{v:4,d:2}},
+{id:"f2",x:36,y:59,k:"small",tag:"fuerza",n:"Daño cuerpo a cuerpo",d:"Tu arma pega más fuerte. Los nodos pequeños son el camino; el premio está al final del grupo.",s:{d:5,v:2}},
+{id:"f3",x:29,y:63,k:"small",tag:"fuerza",n:"Vida máxima",d:"Más colchón contra los mazazos que no puedas esquivar.",s:{v:6}},
+{id:"NF",x:22,y:67,k:"notable",tag:"fuerza",n:"Vida colosal",d:"Notable de vida: un salto grande de supervivencia. Destino típico de las rutas de fuerza.",s:{v:16,def:4}},
+{id:"f4",x:15,y:71,k:"small",tag:"fuerza",n:"Aturdimiento y aguante",d:"Golpeas tan fuerte que aturdes, y a ti te cuesta más moverte de sitio.",s:{v:5,d:4}},
+{id:"KF",x:8,y:76,k:"keystone",tag:"fuerza",n:"Sangre del Gigante",d:"Keystone real: empuñas armas de dos manos a una mano, a cambio de requisitos de atributo mucho mayores. Solo si tu build lo pide.",s:{d:14,v:6}},
+{id:"a1",x:45,y:62,k:"small",tag:"defensa",n:"Armadura",d:"Reduce los golpes físicos, sobre todo los pequeños. No frena daño elemental ni en el tiempo.",s:{def:6}},
+{id:"a2",x:40,y:71,k:"small",tag:"defensa",n:"Armadura y vida",d:"La pareja defensiva clásica del sur del árbol.",s:{def:5,v:5}},
+{id:"NA",x:35,y:80,k:"notable",tag:"defensa",n:"Muro de piedra",d:"Notable defensivo: mucha armadura y aguante contra aturdimientos.",s:{def:16,v:6}},
+{id:"a3",x:28,y:87,k:"small",tag:"defensa",n:"Resistencias",d:"Un empujón hacia el 75% que te mantiene vivo en mapas.",s:{def:8}},
+{id:"KA",x:20,y:92,k:"keystone",tag:"defensa",n:"Postura inquebrantable",d:"Keystone real: nada te aturde ni te empuja, pero pierdes evasión. Para tanques que no piensan moverse.",s:{def:14,v:8}},
+{id:"r1",x:47,y:79,k:"small",tag:"defensa",n:"Regeneración de vida",d:"Recuperas vida sin poción. Sustain tranquilo para rutas defensivas.",s:{v:6,def:2}},
+{id:"NR",x:47,y:90,k:"notable",tag:"defensa",n:"Corazón tranquilo",d:"Notable de regeneración: tu barra se rellena sola entre pelea y pelea.",s:{v:12,def:6}},
+{id:"j1",x:14,y:86,k:"notable",tag:"defensa",n:"Hueco de joya",d:"En la 1.0 los huecos de joya están tras notables. Una buena joya puede valer varios nodos.",s:{v:6,d:6}},
+{id:"v1",x:56,y:60,k:"small",tag:"velocidad",n:"Velocidad de movimiento",d:"Ir rápido es defensa, farmeo y salir del círculo rojo a tiempo.",s:{vel:7}},
+{id:"v2",x:60,y:69,k:"small",tag:"velocidad",n:"Velocidad de ataque",d:"Más impactos por segundo: más daño y más efectos aplicados.",s:{vel:6,d:3}},
+{id:"NV",x:64,y:78,k:"notable",tag:"velocidad",n:"Pies ligeros",d:"Notable de velocidad: te mueves y atacas como si el suelo quemara.",s:{vel:16,d:4}},
+{id:"v3",x:68,y:87,k:"small",tag:"velocidad",n:"Evasión",d:"Algunos golpes simplemente fallan. La defensa de la destreza.",s:{def:7,vel:3}},
+{id:"d1",x:57,y:55,k:"small",tag:"destreza",n:"+10 de destreza",d:"Destreza: arcos, dagas, lanzas y evasión. La zona de Exploradora, Cazadora y Sombra.",s:{d:3,vel:3}},
+{id:"d2",x:64,y:59,k:"small",tag:"destreza",n:"Daño de proyectil",d:"Flechas y proyectiles que pegan más. El pan de la Exploradora.",s:{d:6}},
+{id:"d3",x:71,y:63,k:"small",tag:"destreza",n:"Precisión",d:"Acertar importa: un golpe que falla no hace daño ni aplica efectos.",s:{d:5,vel:2}},
+{id:"ND",x:78,y:67,k:"notable",tag:"destreza",n:"Precisión letal",d:"Notable de proyectiles y críticos: el destino de las rutas de arco.",s:{d:15,vel:5}},
+{id:"d4",x:85,y:71,k:"small",tag:"destreza",n:"Proyectiles veloces",d:"Tus flechas llegan antes y pegan más lejos.",s:{d:5,vel:4}},
+{id:"KD",x:92,y:76,k:"keystone",tag:"destreza",n:"Arquería arcana",d:"Keystone real: puedes llevar varita con el arco y mezclar hechizos con flechas. Builds híbridas muy concretas.",s:{d:13,esp:6}},
+{id:"b1",x:71,y:73,k:"small",tag:"sangrado",n:"Daño de sangrado",d:"Tus golpes abren heridas que siguen dañando. Base del Duelista de sangrado explosivo.",s:{d:6}},
+{id:"NB",x:78,y:79,k:"notable",tag:"sangrado",n:"Sangrado explosivo",d:"Notable: tus sangrados y venenos se acumulan y estallan sobre grupos enteros.",s:{d:16,vel:3}},
+{id:"b2",x:85,y:85,k:"small",tag:"sangrado",n:"Veneno y duración",d:"Los efectos en el tiempo duran más y pegan más fuerte.",s:{d:6}},
+{id:"c1",x:58,y:45,k:"small",tag:"critico",n:"Probabilidad de crítico",d:"De vez en cuando, un golpe vale por dos. Contra jefes, eso se nota.",s:{d:5}},
+{id:"c2",x:66,y:42,k:"small",tag:"critico",n:"Daño crítico",d:"Tus críticos no solo salen más: pegan mucho más.",s:{d:7}},
+{id:"NC",x:74,y:39,k:"notable",tag:"critico",n:"Ojo asesino",d:"Notable de críticos: el corazón de las builds de Sombra y Duelista rápido.",s:{d:16,vel:4}},
+{id:"c3",x:82,y:36,k:"small",tag:"critico",n:"Críticos y velocidad",d:"Criticar rápido alimenta efectos al criticar: congelar, prender, explotar.",s:{d:5,vel:4}},
+{id:"KC",x:90,y:32,k:"keystone",tag:"critico",n:"Conducto",d:"Keystone real: compartes tus cargas con tus aliados y esbirros. Brilla en grupo y con ejércitos.",s:{d:10,esp:8}},
+{id:"i1",x:50,y:41,k:"small",tag:"inteligencia",n:"+10 de inteligencia",d:"Inteligencia: hechizos, maná y escudo de energía. La zona de Bruja y Hechicera.",s:{d:3,esp:3}},
+{id:"i2",x:50,y:32,k:"small",tag:"inteligencia",n:"Daño de hechizo",d:"Tus hechizos pegan más, sea cual sea su elemento.",s:{d:6}},
+{id:"NI",x:50,y:23,k:"notable",tag:"inteligencia",n:"Mente arcana",d:"Notable de hechizos y maná: lanzar más, más fuerte y sin quedarte seco.",s:{d:14,esp:8}},
+{id:"i3",x:50,y:14,k:"small",tag:"inteligencia",n:"Velocidad de lanzamiento",d:"Hechizos que salen antes de que el jefe te pise.",s:{vel:6,d:3}},
+{id:"fu1",x:43,y:43,k:"small",tag:"fuego",n:"Daño de fuego",d:"Fuego que prende enemigos y los quema en el tiempo.",s:{d:6}},
+{id:"fu2",x:37,y:36,k:"small",tag:"fuego",n:"Prender y quemar",d:"Tus igniciones duran y duelen más.",s:{d:6}},
+{id:"NFU",x:31,y:29,k:"notable",tag:"fuego",n:"Corazón ígneo",d:"Notable de fuego: explosiones, quemaduras y pantallas en llamas.",s:{d:16}},
+{id:"fu3",x:25,y:22,k:"small",tag:"fuego",n:"Resistencia al fuego",d:"Ni tu propio elemento debería matarte.",s:{def:7,d:2}},
+{id:"KFU",x:18,y:15,k:"keystone",tag:"fuego",n:"Avatar del fuego",d:"Keystone real: casi todo tu daño se convierte a fuego y dejas de hacer otros tipos. Una build entera alrededor de una idea.",s:{d:15}},
+{id:"e1",x:56,y:36,k:"small",tag:"elemental",n:"Daño de rayo",d:"Rayo que electrocuta: los enemigos reciben más daño de todo.",s:{d:6}},
+{id:"e2",x:62,y:29,k:"small",tag:"elemental",n:"Daño de frío",d:"Frío que enfría y congela: enemigos lentos o parados son enemigos seguros.",s:{d:6,def:2}},
+{id:"NE",x:68,y:22,k:"notable",tag:"elemental",n:"Tormenta perpetua",d:"Notable elemental: frío y rayo trabajando juntos, como en la Tejedora de Tormentas.",s:{d:16,vel:3}},
+{id:"e3",x:75,y:15,k:"small",tag:"elemental",n:"Efectos elementales",d:"Congelar, prender y electrocutar con más facilidad.",s:{d:5,def:3}},
+{id:"KE",x:82,y:9,k:"keystone",tag:"elemental",n:"Batería eldritch",d:"Keystone real: tu escudo de energía protege tu maná en vez de tu vida. Para lanzadores que gastan maná como agua.",s:{esp:14,d:6}},
+{id:"s1",x:42,y:47,k:"small",tag:"esbirros",n:"Daño de esbirros",d:"Tu ejército pega más. Tú diriges; ellos cobran.",s:{d:5,esp:2}},
+{id:"s2",x:34,y:44,k:"small",tag:"esbirros",n:"Vida de esbirros",d:"Esbirros que aguantan son esbirros que siguen pegando.",s:{v:4,esp:3}},
+{id:"NS",x:26,y:41,k:"notable",tag:"esbirros",n:"Espíritu profundo",d:"Notable de espíritu: más auras, heraldos y esbirros permanentes activos a la vez.",s:{esp:16,d:5}},
+{id:"s3",x:18,y:38,k:"small",tag:"esbirros",n:"Esbirros y tótems",d:"Más presencia en pantalla: el enemigo pega a otros, no a ti.",s:{d:5,esp:4}},
+{id:"KS",x:11,y:34,k:"keystone",tag:"esbirros",n:"Vínculo ancestral",d:"Keystone real: tu límite de tótems se dobla. Tu daño directo deja de ser el protagonista.",s:{d:12,esp:8}},
+{id:"m1",x:43,y:28,k:"small",tag:"escudo",n:"Escudo de energía",d:"Segunda barra que se recarga si evitas daño un rato. Ojo: sangrado y veneno la atraviesan.",s:{def:7,esp:3}},
+{id:"NM",x:36,y:20,k:"notable",tag:"escudo",n:"Velo arcano",d:"Notable de escudo y maná: la defensa típica de Bruja y Hechicera.",s:{def:13,esp:8}},
+{id:"m2",x:29,y:13,k:"small",tag:"escudo",n:"Recarga del escudo",d:"Tu escudo vuelve antes tras esquivar. Moverse también recarga.",s:{def:6,vel:2}},
+{id:"j2",x:86,y:59,k:"notable",tag:"destreza",n:"Hueco de joya",d:"Una joya de daño y velocidad aquí puede cerrar una build de arco.",s:{d:7,vel:5}}
+];
+var TLINKS=[["S","f1"],["f1","f2"],["f2","f3"],["f3","NF"],["NF","f4"],["f4","KF"],["S","a1"],["a1","a2"],["a2","NA"],["NA","a3"],["a3","KA"],["a2","r1"],["r1","NR"],["NF","j1"],["S","v1"],["v1","v2"],["v2","NV"],["NV","v3"],["S","d1"],["d1","d2"],["d2","d3"],["d3","ND"],["ND","d4"],["d4","KD"],["d2","b1"],["b1","NB"],["NB","b2"],["S","c1"],["c1","c2"],["c2","NC"],["NC","c3"],["c3","KC"],["S","i1"],["i1","i2"],["i2","NI"],["NI","i3"],["S","fu1"],["fu1","fu2"],["fu2","NFU"],["NFU","fu3"],["fu3","KFU"],["i1","e1"],["e1","e2"],["e2","NE"],["NE","e3"],["e3","KE"],["S","s1"],["s1","s2"],["s2","NS"],["NS","s3"],["s3","KS"],["i2","m1"],["m1","NM"],["NM","m2"],["ND","j2"],["f2","s2"],["d3","b1"],["c2","e2"],["fu2","m1"]];
+var TEND=[
+{id:"equilibrado",label:"Equilibrado",desc:"Daño y vida a partes iguales: la ruta segura para tu primer personaje.",route:["f1","f2","f3","NF","d1","d2","d3","ND","a1","a2","NA","i1","i2","NI","v1","v2","NV","c1","c2","NC","fu1","fu2","NFU","s1","s2","NS","r1","NR","e1","e2","NE","b1","NB","j1","j2"]},
+{id:"tanque",label:"Tanque que aguanta",desc:"Vida, armadura y regeneración primero. Matas más lento; mueres casi nunca.",route:["f1","f2","f3","NF","a1","a2","NA","r1","NR","a3","KA","f4","KF","j1","s1","s2","NS","v1","v2","NV","d1","d2","d3","ND","i1","i2","NI"]},
+{id:"explosivo",label:"Daño explosivo",desc:"Proyectiles, críticos y notables de daño. Borras pantallas; no te dejes tocar.",route:["d1","d2","d3","ND","c1","c2","NC","v1","v2","NV","b1","NB","d4","KD","c3","KC","j2","f1","f2","f3","NF","a1","a2","NA"]},
+{id:"elemental",label:"Magia elemental",desc:"Hechizos de fuego, frío y rayo con escudo de energía. La Hechicera en su salsa.",route:["i1","i2","NI","fu1","fu2","NFU","e1","e2","NE","m1","NM","i3","fu3","KFU","e3","KE","m2","s1","s2","NS","v1","v2","NV","f1","f2","f3","NF"]},
+{id:"esbirros",label:"Esbirros y espíritu",desc:"Que peleen otros: espíritu, auras y un ejército. El estilo más relajado.",route:["s1","s2","NS","s3","KS","i1","i2","NI","m1","NM","fu1","fu2","NFU","f1","f2","f3","NF","a1","a2","NA","e1","e2","NE"]},
+{id:"sangrado",label:"Sangrado y velocidad",desc:"Cortes que explotan, veneno y pies ligeros. Duelista y Cazadora, esto es lo vuestro.",route:["d1","d2","b1","NB","v1","v2","NV","c1","c2","NC","b2","d3","ND","f1","f2","f3","NF","a1","a2","NA","v3","j2"]}
+];
+var TCLASSES=[
+{n:"Guerrero",t:"tanque",zona:"zona de fuerza"},{n:"Exploradora",t:"explosivo",zona:"zona de destreza"},{n:"Bruja",t:"esbirros",zona:"zona de inteligencia"},{n:"Hechicera",t:"elemental",zona:"zona de inteligencia"},{n:"Mercenario",t:"explosivo",zona:"entre fuerza y destreza"},{n:"Cazadora",t:"sangrado",zona:"zona de destreza"},{n:"Monje",t:"sangrado",zona:"entre destreza e inteligencia"},{n:"Druida",t:"elemental",zona:"entre fuerza e inteligencia"},{n:"Duelista",t:"sangrado",zona:"entre fuerza y destreza"},{n:"Sombra",t:"explosivo",zona:"entre destreza e inteligencia"}];
+var TBUDGETS=[{label:"Acto 2 · unos 25 puntos reales",b:12},{label:"Acto 4 · unos 50 puntos reales",b:22},{label:"Fin de campaña · unos 85 puntos reales",b:34},{label:"Nivel 90 · unos 113 puntos reales",b:42},{label:"Nivel 100 · 123 puntos reales",b:48}];
+var tById={},tAdj={};
+TNODES.forEach(function(n){tById[n.id]=n;tAdj[n.id]=[];});
+TLINKS.forEach(function(l){tAdj[l[0]].push(l[1]);tAdj[l[1]].push(l[0]);});
+var treeCanvas=document.getElementById("treeCanvas"),treeClass=document.getElementById("treeClass"),treeLevel=document.getElementById("treeLevel"),treeLevelLabel=document.getElementById("treeLevelLabel"),tendRow=document.getElementById("tendencyRow"),treeDetail=document.getElementById("treeDetail"),treeStats=document.getElementById("treeStats"),treeVerdict=document.getElementById("treeVerdict"),treeUsed=document.getElementById("treeUsed"),treeBudget=document.getElementById("treeBudget");
+var tTaken={},tHistory=[],tTend=TEND[0],tClass=TCLASSES[0],tFocus=null;
+TCLASSES.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c.n+" · "+c.zona;treeClass.appendChild(o);});
+TEND.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t.label;b.dataset.id=t.id;b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){tTend=t;tFocus=null;renderTree();});tendRow.appendChild(b);});
+function tBudget(){return TBUDGETS[parseInt(treeLevel.value,10)].b;}
+function tCount(){return Object.keys(tTaken).length;}
+function tAvail(id){return !tTaken[id]&&id!=="S"&&tAdj[id].some(function(a){return a==="S"||tTaken[a];});}
+function tNextGuide(){for(var i=0;i<tTend.route.length;i++){var id=tTend.route[i];if(!tTaken[id])return tAvail(id)?id:null;}return null;}
+function tConnectedWithout(drop){var seen={S:true},queue=["S"];while(queue.length){var cur=queue.shift();tAdj[cur].forEach(function(a){if(a!==drop&&tTaken[a]&&!seen[a]){seen[a]=true;queue.push(a);}});}return Object.keys(tTaken).every(function(id){return id===drop||seen[id];});}
+function tTotals(){var tot={d:0,v:0,def:0,vel:0,esp:0};Object.keys(tTaken).forEach(function(id){var s=tById[id].s;for(var k in tot)tot[k]+=s[k]||0;});return tot;}
+function tShowDetail(n,extra){var kind=n.k==="start"?"Punto de partida":n.k==="notable"?"Notable":n.k==="keystone"?"Keystone":"Nodo pequeño";treeDetail.innerHTML="<div class='kind'>"+kind+(tTaken[n.id]?" · tuyo":"")+"</div><h4>"+n.n+"</h4><p>"+n.d+(extra?" <strong>"+extra+"</strong>":"")+"</p>";}
+function renderTree(){
+treeLevelLabel.textContent=TBUDGETS[parseInt(treeLevel.value,10)].label;
+tendRow.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.id===tTend.id?"true":"false");});
+var used=tCount(),budget=tBudget(),next=tNextGuide();
+treeUsed.textContent=used;
+treeBudget.innerHTML="de "+budget+" nodos del modelo · "+(budget-used)+" libres<br><span style='font-size:.85rem'>Cada nodo resume varios puntos reales del árbol.</span>";
+var guidePairs={};var prev="S";tTend.route.forEach(function(id){guidePairs[prev+"-"+id]=true;guidePairs[id+"-"+prev]=true;prev=id;});
+var svg="<svg viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true'>";
+TLINKS.forEach(function(l){var a=tById[l[0]],b=tById[l[1]];var on=(l[0]==="S"||tTaken[l[0]])&&(l[1]==="S"||tTaken[l[1]]);var cls=on?"on":guidePairs[l[0]+"-"+l[1]]?"guide":"";svg+="<line class='"+cls+"' x1='"+a.x+"' y1='"+a.y+"' x2='"+b.x+"' y2='"+b.y+"' vector-effect='non-scaling-stroke'/>";});
+svg+="</svg>";
+treeCanvas.innerHTML=svg;
+TNODES.forEach(function(n){var b=document.createElement("button");b.type="button";b.className="tnode "+n.k;b.style.left=n.x+"%";b.style.top=n.y+"%";b.title=n.n;b.setAttribute("aria-label",n.n+(tTaken[n.id]?" (tuyo, toca para devolver)":tAvail(n.id)?" (disponible)":" (bloqueado: llega por un nodo vecino)"));
+if(tTaken[n.id])b.classList.add("taken");else if(tAvail(n.id))b.classList.add("avail");else if(n.id!=="S")b.classList.add("locked");
+if(tTend.route.indexOf(n.id)>-1&&!tTaken[n.id])b.classList.add("guide");
+if(n.id===next)b.classList.add("next");
+b.addEventListener("click",function(){tClick(n);});
+b.addEventListener("mouseenter",function(){tShowDetail(n);});
+b.addEventListener("focus",function(){tShowDetail(n);});
+treeCanvas.appendChild(b);});
+var tot=tTotals(),max=Math.max(60,tot.d,tot.v,tot.def,tot.vel,tot.esp);
+var rows=[["Daño",tot.d],["Vida",tot.v],["Defensa",tot.def],["Velocidad",tot.vel],["Espíritu",tot.esp]];
+treeStats.innerHTML=rows.map(function(r){return "<div class='tstat'><span>"+r[0]+"</span><span class='bar'><i style='width:"+Math.round(r[1]/max*100)+"%'></i></span><b>+"+r[1]+"%</b></div>";}).join("");
+var notables=Object.keys(tTaken).filter(function(id){return tById[id].k==="notable";}).map(function(id){return tById[id].n;});
+var keys=Object.keys(tTaken).filter(function(id){return tById[id].k==="keystone";}).map(function(id){return tById[id].n;});
+if(!used){treeVerdict.innerHTML="<b>Tu PJ, de momento:</b> un "+tClass.n+" recién creado en la "+tClass.zona+". Tendencia <b>"+tTend.label+"</b>: "+tTend.desc+" Toca el nodo que late o pulsa «Aplicar ruta guiada».";}
+else{var warn=(tot.v+tot.def)<used*2.2?" <b>Ojo:</b> vas justo de vida y defensa; en mapas eso se paga con muertes. Desvía unos puntos a vida o armadura.":"";
+var spirit=tot.esp>=20?" Con ese espíritu podrás mantener auras y esbirros permanentes sin ahogarte.":"";
+treeVerdict.innerHTML="<b>Tu PJ terminado ("+tClass.n+", "+tTend.label.toLowerCase()+"):</b> "+used+" nodos, +"+tot.d+"% de daño, +"+tot.v+"% de vida y +"+tot.def+"% de defensa."+(notables.length?" Notables: "+notables.join(", ")+".":"")+(keys.length?" Keystone: <b>"+keys.join(", ")+"</b> — esa elección define tu build.":"")+spirit+warn+(used>=budget?" Presupuesto agotado: así quedaría con "+TBUDGETS[parseInt(treeLevel.value,10)].label.toLowerCase()+".":next?" Te quedan "+(budget-used)+" nodos: sigue la ruta punteada o desvía hacia lo que te falte.":" Ruta guiada completada y te quedan "+(budget-used)+" nodos: desvía hacia una keystone o hacia la defensa que te falte.");}
+if(tFocus&&tById[tFocus])tShowDetail(tById[tFocus]);
+else if(next)tShowDetail(tById[next],"Siguiente sugerido de tu ruta.");
+else tShowDetail(tById.S);
+}
+function tClick(n){
+tFocus=n.id;
+if(n.id==="S"){renderTree();return;}
+if(tTaken[n.id]){if(tConnectedWithout(n.id)){delete tTaken[n.id];tHistory=tHistory.filter(function(id){return id!==n.id;});}else{tShowDetail(n,"No puedes devolverlo: otros nodos dependen de este camino. Devuelve primero los de más allá.");return;}}
+else if(!tAvail(n.id)){tShowDetail(n,"Bloqueado: en el árbol real solo puedes tomar nodos conectados a los tuyos. Llega hasta él por un vecino.");return;}
+else if(tCount()>=tBudget()){tShowDetail(n,"Sin puntos: sube el presupuesto o devuelve algún nodo.");return;}
+else{tTaken[n.id]=true;tHistory.push(n.id);}
+renderTree();
+}
+treeClass.addEventListener("change",function(){tClass=TCLASSES[parseInt(treeClass.value,10)];tTend=TEND.filter(function(t){return t.id===tClass.t;})[0]||TEND[0];tTaken={};tHistory=[];tFocus=null;renderTree();});
+treeLevel.addEventListener("input",function(){while(tCount()>tBudget()&&tHistory.length){delete tTaken[tHistory.pop()];}renderTree();});
+document.getElementById("treeAuto").addEventListener("click",function(){var guard=0;while(tCount()<tBudget()&&guard++<80){var next=tNextGuide();if(!next)break;tTaken[next]=true;tHistory.push(next);}tFocus=null;renderTree();});
+document.getElementById("treeUndo").addEventListener("click",function(){var last=tHistory.pop();if(last)delete tTaken[last];renderTree();});
+document.getElementById("treeReset").addEventListener("click",function(){tTaken={};tHistory=[];tFocus=null;renderTree();});
+renderTree();
 })();
 </script>
 </body>
