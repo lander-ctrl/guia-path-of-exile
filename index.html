@@ -19,7 +19,7 @@
   --panel2: #1a1612;
   --ink: #f5efe3;
   --ink2: #eee3cd;
-  --muted: #cbbc9e;
+  --muted: #decda9;
   --line: #38301f;
   --line2: #57482f;
   --ember: #f08a2e;
@@ -653,6 +653,27 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .tree-verdict b{color:var(--ember2)}
 @media(max-width:900px){.tree-wrap{grid-template-columns:1fr}.tree-controls{grid-template-columns:1fr}}
 @media(max-width:560px){.tnode.small{width:14px;height:14px}.tnode.notable{width:22px;height:22px}.tnode.keystone{width:29px;height:29px}.tnode.start{width:28px;height:28px}.tstat{grid-template-columns:82px 1fr 48px}}
+/* Tarjeta «Al día con el juego» y nota de clases pendientes */
+.update-card{margin:30px 0 4px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);padding:20px 22px 8px}
+.update-card h3{font-size:1.25rem;margin:0 0 4px}
+.update-meta{color:var(--ember2);font-weight:800;font-size:.92rem;margin:0 0 12px}
+.update-card ul{margin:0;padding-left:1.15em;color:var(--ink2);font-size:.96rem;line-height:1.55}
+.update-card li{margin-bottom:.65em}
+.update-card li::marker{color:var(--ember)}
+.pending-classes{color:var(--muted);font-size:.92rem;margin:30px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.tree-copy-status{color:var(--ember2);font-weight:700;font-size:.9rem;align-self:center}
+/* Accesibilidad: contraste de etiquetas pequeñas y foco visible con teclado */
+.section-label,.hero-kicker,.tree-detail .kind{color:var(--ember2)}
+.section-label::before{background:var(--ember2)}
+.footer a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.search::placeholder{color:var(--muted);opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ember2);outline-offset:3px}
+.tnode:focus-visible{outline:3px solid var(--ember2);outline-offset:2px;box-shadow:0 0 0 7px rgba(255,178,94,.35);z-index:5}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .btn-primary:hover,.asc-card:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -700,6 +721,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="row"><b>Solo Self-Found</b><p>Sin comercio ni grupo: todo lo que uses lo encuentras tú. Un reto precioso para más adelante, una pared para el primer día.</p></div>
 <div class="row"><b>Dónde jugar</b><p>PC, Mac, PlayStation 5 y Xbox Series X|S, con cooperativo de hasta seis jugadores y cambio instantáneo entre mando y teclado/ratón. Los textos están en español; las voces, en inglés.</p></div>
 </div>
+<aside class="update-card" aria-labelledby="al-dia">
+<h3 id="al-dia">Al día con el juego</h3>
+<p class="update-meta">Versión 1.0.1 · Hotfix 9 (31 de diciembre de 2026) · Liga Conquerors of Wraeclast</p>
+<ul>
+<li><strong>Batallas de castillos:</strong> la unidad Execratus Poleaxe ahora revive el 80% de las veces (antes, siempre), y un solo Bloodbound Archer ya no aplica Siphoning Shot a todas las unidades enemigas alineadas.</li>
+<li><strong>Templo:</strong> el efecto nuevo del notable Secrets of the Ancients está desactivado temporalmente desde el Hotfix 5 y GGG lo reactivará más adelante, así que no planifiques tu Templo contando con él.</li>
+<li><strong>Sevira, Sovereign of Silas</strong> ya es un jefe pinnacle completo, y su nivel sube correctamente tras la primera muerte (Hotfix 8).</li>
+</ul>
+</aside>
 <p class="big-rule">La regla que lo resume: <em>una habilidad principal</em>, todo lo demás empujándola.</p>
 <div class="two-col">
 <div><h3 class="sub">Lo que lo hace distinto</h3><ul class="tight">
@@ -746,6 +776,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 </div>
 <p class="league-note" id="buildNote" aria-live="polite"></p>
 <div id="buildGrid"></div>
+<p class="pending-classes">Todavía quedan dos clases por salir. Cuando GGG las lance oficialmente, se añadirán a esta guía con sus ascendencias y sus guías; hasta entonces, estas 10 son las que puedes jugar.</p>
 </div>
 </div></div></section>
 
@@ -836,6 +867,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <button class="btn btn-primary" id="treeAuto" type="button">Aplicar ruta guiada</button>
 <button class="btn btn-ghost" id="treeUndo" type="button">Deshacer</button>
 <button class="btn btn-ghost" id="treeReset" type="button">Reiniciar</button>
+<button class="btn btn-ghost" id="treeCopy" type="button">Copiar resumen</button>
+<span class="tree-copy-status" id="treeCopyStatus" role="status" aria-live="polite"></span>
 </div>
 <p class="tree-verdict" id="treeVerdict" aria-live="polite"></p>
 </div>
@@ -1077,7 +1110,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 
 <footer class="footer"><div class="wrap">
 <p class="display">Buena caza, exiliado.</p>
-<p>Guía no oficial para empezar en Path of Exile 2, revisada el 31 de diciembre de 2026 para la versión 1.0.1 y la liga Conquerors of Wraeclast. El juego recibe parches a menudo: algún dato puede cambiar entre ligas.</p>
+<p>Guía no oficial para empezar en Path of Exile 2, revisada el 1 de enero de 2027 para la versión 1.0.1 (Hotfix 9) y la liga Conquerors of Wraeclast. El juego recibe parches a menudo: algún dato puede cambiar entre ligas.</p>
 <p>Fuentes consultadas:</p>
 <ul>
 <li><a href="https://docs.google.com/spreadsheets/d/1ENwLdoW_TBIBb3ayKmO9nHxmvpQacv45FpMySZdSjvM/edit?gid=770540440#gid=770540440">Excel de ascendencias y builds de Path of Exile 2 (1.0): las 38 builds de la sección de clases</a></li>
@@ -1436,6 +1469,30 @@ treeLevel.addEventListener("input",function(){while(tCount()>tBudget()&&tHistory
 document.getElementById("treeAuto").addEventListener("click",function(){var guard=0;while(tCount()<tBudget()&&guard++<80){var next=tNextGuide();if(!next)break;tTaken[next]=true;tHistory.push(next);}tFocus=null;renderTree();});
 document.getElementById("treeUndo").addEventListener("click",function(){var last=tHistory.pop();if(last)delete tTaken[last];renderTree();});
 document.getElementById("treeReset").addEventListener("click",function(){tTaken={};tHistory=[];tFocus=null;renderTree();});
+var treeCopy=document.getElementById("treeCopy"),treeCopyStatus=document.getElementById("treeCopyStatus"),treeCopyTimer=null;
+function treeSummaryText(){
+return "Path of Exile 2 — resumen de mi árbol pasivo\nClase: "+tClass.n+"\nTendencia: "+tTend.label+"\nPuntos usados: "+tCount()+" de "+tBudget()+" nodos del modelo ("+TBUDGETS[parseInt(treeLevel.value,10)].label+")\nVeredicto: "+treeVerdict.textContent.trim();
+}
+function treeCopyDone(ok){
+treeCopyStatus.textContent=ok?"Resumen copiado. Pégalo donde quieras.":"No se pudo copiar automáticamente en este navegador.";
+if(treeCopyTimer)clearTimeout(treeCopyTimer);
+treeCopyTimer=setTimeout(function(){treeCopyStatus.textContent="";},3500);
+}
+function treeCopyFallback(text){
+var ta=document.createElement("textarea");
+ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="-9999px";ta.style.opacity="0";
+document.body.appendChild(ta);ta.focus();ta.select();
+var ok=false;
+try{ok=document.execCommand("copy");}catch(e){ok=false;}
+document.body.removeChild(ta);treeCopy.focus();
+treeCopyDone(ok);
+}
+treeCopy.addEventListener("click",function(){
+var text=treeSummaryText();
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){treeCopyDone(true);},function(){treeCopyFallback(text);});
+}else{treeCopyFallback(text);}
+});
 renderTree();
 })();
 </script>
