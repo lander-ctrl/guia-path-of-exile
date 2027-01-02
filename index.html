@@ -200,7 +200,7 @@ strong { color: #fff8ea; font-weight: 700; }
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 48px;
+  margin-bottom: 20px;
 }
 
 .btn {
@@ -722,10 +722,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .download-warn b{color:#fff3dd}
 @media(max-width:900px){.platform-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.platform-grid{grid-template-columns:1fr}.download-ctas .btn{flex:1 1 100%}}
-/* Contador de visitas (hits.sh) */
-.visit-counter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:30px 0 0;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+/* Contador de visitas (hits.sh), en la portada */
+.visit-counter{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 30px;padding:8px 14px;border:1px solid rgba(212,184,122,.45);border-radius:999px;background:rgba(7,6,5,.74);color:var(--ink2);font-size:.88rem;line-height:1.35}
 .visit-counter a{display:inline-flex;text-decoration:none}
 .visit-counter img{height:20px;width:auto;display:block;border-radius:3px}
+/* Alerta: no comprar currency a terceros */
+.currency-alert-band{padding:30px 0 2px;background:var(--bg)}
+.currency-alert{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:8px 22px;align-items:center;background:linear-gradient(135deg,#ffd21f 0%,#f5b921 100%);color:#211600;border:3px solid #0d0a02;border-radius:12px;padding:clamp(22px,4vw,34px);box-shadow:0 10px 34px rgba(245,185,33,.22)}
+.currency-alert::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;background:repeating-linear-gradient(45deg,#0d0a02 0 16px,#ffd21f 16px 32px)}
+.currency-alert-icon{font-size:clamp(3.4rem,9vw,5.2rem);line-height:1;filter:drop-shadow(0 3px 0 rgba(13,10,2,.35))}
+.currency-alert h2{color:#211600;font-size:clamp(1.55rem,4vw,2.5rem);font-weight:900;margin:6px 0 10px;line-height:1.12}
+.currency-alert p{color:#332400;font-size:clamp(1.02rem,2.2vw,1.14rem);line-height:1.55;margin:0;max-width:68ch}
+.currency-alert p+p{margin-top:10px}
+.currency-alert strong{color:#0d0a02}
+@media(max-width:560px){.currency-alert{grid-template-columns:1fr;gap:4px}.currency-alert-icon{font-size:3.2rem}.visit-counter{border-radius:14px}}
 </style>
 </head>
 <body>
@@ -746,6 +756,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   <a href="#antes" class="btn btn-ghost">Empezar por el principio</a>
   <a href="#clase" class="btn btn-ghost">Elegir mi clase</a>
 </div>
+<p class="visit-counter"><a href="https://hits.sh/lander-ctrl.github.io/guia-path-of-exile/" target="_blank" rel="noopener" title="Ver estadísticas de visitas"><img src="https://hits.sh/lander-ctrl.github.io/guia-path-of-exile.svg?label=Visitas&amp;color=c46a22&amp;labelColor=2a2118&amp;style=flat-square" alt="Contador de visitas a esta guía" height="20" referrerpolicy="no-referrer"></a><span>Contador anónimo, sin cookies ni datos personales.</span></p>
 <div class="hero-stats" aria-label="Datos esenciales">
 <div class="stat"><div class="stat-num">10</div><div class="stat-label">clases jugables</div></div>
 <div class="stat"><div class="stat-num">6</div><div class="stat-label">actos de campaña</div></div>
@@ -755,6 +766,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 </div></div></div>
 
 <main>
+<div class="currency-alert-band"><div class="wrap">
+<aside class="currency-alert" aria-labelledby="alerta-currency">
+<div class="currency-alert-icon" aria-hidden="true">⚠️</div>
+<div>
+<h2 id="alerta-currency">No compres currency en páginas de terceros: te pueden banear</h2>
+<p>Si en el chat ves <strong>spam ofreciendo orbes o Divinos baratos</strong>, o una web que vende currency por dinero real, <strong>no entres, no hagas clic y no pagues</strong>. Comprar currency fuera del juego va contra las normas y puede acabar con <strong>tu cuenta baneada</strong>, además del riesgo de estafa o de que te roben la cuenta.</p>
+<p><strong>La currency se consigue jugando:</strong> matando monstruos, vendiendo el botín que no uses y comerciando dentro del juego con otros jugadores. Ningún atajo vale perder tu personaje.</p>
+</div>
+</aside>
+</div></div>
+
 <section class="block alt" id="descargar"><div class="wrap">
 <div class="section-label">00 · DESCARGA</div>
 <div><h2 class="section-title">Descarga Path of Exile 2 gratis</h2>
@@ -1215,7 +1237,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 <li><a href="https://onlyfarms.gg/guides/path-of-exile-2-passive-tree-guide/">Path of Exile 2 Passive Tree Guide: 1.0 Map and Points (123 puntos, 38 keystones)</a></li>
 <li><a href="https://maxdps.com/poe2/glossary">Path of Exile 2 Mechanics &amp; Crafting Glossary (1.0.1): runas, calidad, amuletos y presagios</a></li>
 </ul>
-<p class="visit-counter"><a href="https://hits.sh/lander-ctrl.github.io/guia-path-of-exile/" target="_blank" rel="noopener" title="Ver estadísticas de visitas"><img src="https://hits.sh/lander-ctrl.github.io/guia-path-of-exile.svg?label=Visitas&amp;color=c46a22&amp;labelColor=2a2118&amp;style=flat-square" alt="Contador de visitas a esta guía" height="20" referrerpolicy="no-referrer"></a><span>Contador anónimo, sin cookies ni datos personales.</span></p>
 </div></footer>
 
 <script>
